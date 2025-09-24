@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Playlists</title>
+    <link rel="icon" href="img/icon1.png" type="image/x-icon">
+    <!-- Load Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+                'symphony-green': '#1DB954',
+            }
+          }
+        }
+      }
+    </script>
+    <!-- Load Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="allinone.css">
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans">
+
+    <!-- Header & Navbar -->
+    <header class="bg-gray-800 p-4 fixed top-0 left-0 right-0 z-50 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2 text-2xl font-bold text-symphony-green">
+                <i class="fas fa-headphones-alt"></i>
+                <span>Symphony Hub</span>
+            </a>
+            <nav class="hidden md:flex space-x-6 text-lg">
+                <a href="index.html" class="hover:text-symphony-green transition-colors duration-200">Home</a>
+                <a href="#" class="hover:text-symphony-green transition-colors duration-200">Playlists</a>
+                <a href="artists.html" class="hover:text-symphony-green transition-colors duration-200">Artists</a>
+                <a href="library.html" class="hover:text-symphony-green transition-colors duration-200">Library</a>
+            </nav>
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-white text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu (Hidden by default) -->
+    <div id="mobile-menu" class="fixed top-0 left-0 w-full h-full bg-gray-900 z-40 transform -translate-x-full transition-transform duration-300">
+        <div class="flex justify-end p-4">
+            <button id="close-menu-btn" class="text-white text-2xl">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="flex flex-col items-center space-y-8 text-2xl mt-12">
+            <a href="index.html" class="hover:text-symphony-green transition-colors duration-200">Home</a>
+            <a href="#" class="hover:text-symphony-green transition-colors duration-200">Playlists</a>
+            <a href="artists.html" class="hover:text-symphony-green transition-colors duration-200">Artists</a>
+            <a href="library.html" class="hover:text-symphony-green transition-colors duration-200">Library</a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container mx-auto p-4 mt-20 md:mt-24 pb-48">
+        <h1 class="text-4xl md:text-5xl font-bold mb-8">Your Playlists</h1>
+
+        <!-- Playlist Grid -->
+        <section>
+            <div id="playlist-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+                <!-- Playlist cards will be generated here by JavaScript -->
+                <div class="bg-gray-800 rounded-xl p-4 shadow-lg transform transition-transform duration-300 hover:scale-105 group relative overflow-hidden cursor-pointer">
+                    <img src="https://placehold.co/256x256/3498db/ffffff?text=Workout+Mix" alt="Workout Mix" class="rounded-xl w-full h-auto mb-4">
+                    <h3 class="text-lg font-semibold truncate">Workout Mix</h3>
+                    <p class="text-gray-400 text-sm">Created by You</p>
+                </div>
+                <div class="bg-gray-800 rounded-xl p-4 shadow-lg transform transition-transform duration-300 hover:scale-105 group relative overflow-hidden cursor-pointer">
+                    <img src="https://placehold.co/256x256/9b59b6/ffffff?text=Chill+Beats" alt="Chill Beats" class="rounded-xl w-full h-auto mb-4">
+                    <h3 class="text-lg font-semibold truncate">Chill Beats</h3>
+                    <p class="text-gray-400 text-sm">Created by Symphony</p>
+                </div>
+                <div class="bg-gray-800 rounded-xl p-4 shadow-lg transform transition-transform duration-300 hover:scale-105 group relative overflow-hidden cursor-pointer">
+                    <img src="https://placehold.co/256x256/e67e22/ffffff?text=Indie+Moods" alt="Indie Moods" class="rounded-xl w-full h-auto mb-4">
+                    <h3 class="text-lg font-semibold truncate">Indie Moods</h3>
+                    <p class="text-gray-400 text-sm">Created by Friend</p>
+                </div>
+                <div class="bg-gray-800 rounded-xl p-4 shadow-lg transform transition-transform duration-300 hover:scale-105 group relative overflow-hidden cursor-pointer">
+                    <img src="https://placehold.co/256x256/2ecc71/ffffff?text=Road+Trip" alt="Road Trip" class="rounded-xl w-full h-auto mb-4">
+                    <h3 class="text-lg font-semibold truncate">Road Trip</h3>
+                    <p class="text-gray-400 text-sm">Created by You</p>
+                </div>
+                <div class="bg-gray-800 rounded-xl p-4 shadow-lg transform transition-transform duration-300 hover:scale-105 group relative overflow-hidden cursor-pointer">
+                    <img src="https://placehold.co/256x256/1abc9c/ffffff?text=Focus+Music" alt="Focus Music" class="rounded-xl w-full h-auto mb-4">
+                    <h3 class="text-lg font-semibold truncate">Focus Music</h3>
+                    <p class="text-gray-400 text-sm">Created by Symphony</p>
+                </div>
+                <div class="bg-gray-800 rounded-xl p-4 shadow-lg transform transition-transform duration-300 hover:scale-105 group relative overflow-hidden cursor-pointer">
+                    <img src="https://placehold.co/256x256/f39c12/ffffff?text=Party+Anthems" alt="Party Anthems" class="rounded-xl w-full h-auto mb-4">
+                    <h3 class="text-lg font-semibold truncate">Party Anthems</h3>
+                    <p class="text-gray-400 text-sm">Created by Friend</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+<!-- Compact Floating Music Player -->
+<div class="fixed bottom-0 left-0 right-0 bg-gray-800 py-2 px-4 shadow-lg z-50 border-t border-gray-700">
+  <div class="container mx-auto flex items-center justify-between">
+    <!-- Song Info & Album Art -->
+    <div class="flex items-center space-x-3 flex-grow-0 md:flex-grow">
+      <img id="album-art" src="https://placehold.co/48x48/424242/ffffff?text=Album+Art" alt="Album Art" class="w-12 h-12 object-cover rounded-md shadow-sm spin paused">
+      <div class="hidden sm:block">
+        <h2 id="song-title" class="text-sm font-medium truncate text-white">Song Title</h2>
+        <p id="artist-name" class="text-gray-400 text-xs truncate">Artist Name</p>
+      </div>
+    </div>
+
+    <!-- Player Controls -->
+    <div class="flex items-center space-x-3 md:space-x-4 flex-grow justify-center">
+      <button id="prev-btn" class="text-gray-400 hover:text-white transition-colors duration-200 p-1">
+        <i class="fas fa-step-backward text-sm md:text-base"></i>
+      </button>
+      <button id="play-pause-btn" class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-symphony-green text-white flex items-center justify-center shadow-md transform transition-transform duration-200 hover:scale-105 active:scale-95">
+        <i id="play-icon" class="fas fa-play text-xs md:text-sm"></i>
+      </button>
+      <button id="next-btn" class="text-gray-400 hover:text-white transition-colors duration-200 p-1">
+        <i class="fas fa-step-forward text-sm md:text-base"></i>
+      </button>
+    </div>
+
+    <!-- Progress Bar & Timestamps (hidden on mobile) -->
+    <div class="hidden md:flex items-center space-x-2 flex-grow-0 text-xs text-gray-400 ml-4">
+      <span id="current-time">0:00</span>
+      <input type="range" id="progress-bar" value="0" step="1" class="w-24 sm:w-32 md:w-40 lg:w-52 h-1 accent-symphony-green">
+      <span id="duration">0:00</span>
+    </div>
+  </div>
+</div>
+
+    <!-- Audio Element -->
+    <audio id="audio-player" class="hidden"></audio>
+
+    <script src="playbar.js"></script>
+</body>
+</html>
